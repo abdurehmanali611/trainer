@@ -23,7 +23,7 @@ export interface PlatformNotice {
 
 export interface PlatformPayment {
   id: number;
-  kind: 'setup' | 'quarterly';
+  kind: 'setup' | 'yearly';
   status: 'pending' | 'approved' | 'rejected';
   amount_etb: number;
   channel: string;
@@ -36,12 +36,12 @@ export interface PlatformBilling {
   state: PlatformState;
   allowed: boolean;
   setup_fee_etb: number;
-  quarterly_fee_etb: number;
+  yearly_fee_etb: number;
   setup_fee_paid: boolean;
   free_trial_ends_at: string | null;
   paid_until: string | null;
   billing_started_at: string | null;
-  paid_quarters_count: number;
+  paid_years_count: number;
   billing_hold: boolean;
   is_illustration: boolean;
   days_remaining: number | null;

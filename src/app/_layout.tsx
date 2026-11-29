@@ -44,7 +44,7 @@ function RootNavigator() {
   const inAuthGroup = segments[0] === 'auth';
   const inPlatformLock = segments[0] === 'platform-lock';
 
-  // Features 16/17: subscription warnings (quarterly renewal window, trial
+  // Features 16/17: subscription warnings (yearly renewal window, trial
   // ending) surface in the Billing section only — never as a global/header
   // banner. Only critical notices (payment required / on hold) surface here,
   // and the platform gate redirects blocked states to the portal anyway.

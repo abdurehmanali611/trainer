@@ -180,13 +180,13 @@ export default function PlatformLockScreen() {
             <View className="flex-row items-center gap-2">
               <Icon as={WalletIcon} size={16} color={COLORS.green} />
               <Text className="text-[15px] font-bold">
-                {needsSetup ? 'Submit setup fee' : 'Submit quarterly payment'}
+                {needsSetup ? 'Submit setup fee' : 'Submit yearly payment'}
               </Text>
             </View>
             <Text variant="muted" className="text-sm">
               {needsSetup
                 ? `Setup fee: ${platform.setup_fee_etb} ETB. Send via Telebirr or CBE, then share the transaction ID.`
-                : `Quarterly fee: ${platform.quarterly_fee_etb} ETB. Send via Telebirr or CBE, then share the transaction ID.`}
+                : `Yearly fee: ${platform.yearly_fee_etb} ETB. Send via Telebirr or CBE, then share the transaction ID.`}
             </Text>
             <View className="flex-row flex-wrap gap-2">
               {CHANNELS.map((item) => (

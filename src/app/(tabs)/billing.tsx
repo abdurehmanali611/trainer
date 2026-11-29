@@ -126,9 +126,9 @@ export default function BillingScreen() {
           </View>
           <View className="flex-row items-center justify-between gap-2">
             <Text variant="muted" className="text-sm">
-              Quarterly fee
+              Yearly fee
             </Text>
-            <Text className="text-sm font-medium">{billing.quarterly_fee_etb} ETB</Text>
+            <Text className="text-sm font-medium">{billing.yearly_fee_etb} ETB</Text>
           </View>
           {billing.free_trial_ends_at ? (
             <View className="flex-row items-center justify-between gap-2">
@@ -180,7 +180,7 @@ export default function BillingScreen() {
         {billing.pending_payment ? (
           <Section title="Pending review" icon={HourglassIcon} color={COLORS.amber} tinted>
             <Text variant="muted" className="text-sm">
-              {billing.pending_payment.kind === 'setup' ? 'Setup fee' : 'Quarterly'} ·{' '}
+              {billing.pending_payment.kind === 'setup' ? 'Setup fee' : 'Yearly'} ·{' '}
               {billing.pending_payment.amount_etb} ETB via {billing.pending_payment.channel}
             </Text>
             <Text variant="muted" className="text-xs">
@@ -189,17 +189,17 @@ export default function BillingScreen() {
           </Section>
         ) : null}
 
-        {/* Feature 17: the setup/quarterly payment fields live in the Billing
+        {/* Feature 17: the setup/yearly payment fields live in the Billing
             section (channel + transaction id) — not the header. Exempt
             accounts never see a payment form at all (feature 32).
-            Feature 16: quarterly fields only appear once the 7-day window opens. */}
+            Feature 16: yearly fields only appear once the 7-day window opens. */}
         {!billing.is_illustration &&
         !billing.pending_payment &&
         (!billing.setup_fee_paid || billing.can_submit_payment) ? (
           <Section
             icon={WalletIcon}
             color={COLORS.lime}
-            title={!billing.setup_fee_paid ? 'Pay the setup fee' : 'Pay the quarterly fee'}
+            title={!billing.setup_fee_paid ? 'Pay the setup fee' : 'Pay the yearly fee'}
             subtitle="Send the fee through your payment channel, then submit the transaction ID below. Apex reviews it before access resumes.">
             <View className="flex-row gap-2">
               {(['Telebirr', 'CBE'] as const).map((ch) => (
@@ -246,7 +246,7 @@ export default function BillingScreen() {
           </Button>
         ) : !billing.is_illustration && billing.can_submit_payment ? (
           <Button size="lg" onPress={() => router.push('/platform-lock')}>
-            <Text>Submit quarterly payment</Text>
+            <Text>Submit yearly payment</Text>
           </Button>
         ) : null}
 
