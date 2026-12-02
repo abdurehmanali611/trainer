@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 import {
   BellIcon,
+  BuildingIcon,
   CalendarClockIcon,
   CheckCheckIcon,
   ChevronLeftIcon,
@@ -355,6 +356,10 @@ export function AppHeader() {
             <DropdownMenuItem onPress={() => router.push('/(tabs)/billing')}>
               <Icon as={CreditCardIcon} size={16} />
               <Text>Billing</Text>
+            </DropdownMenuItem>
+            <DropdownMenuItem onPress={() => router.push('/more/gyms')}>
+              <Icon as={BuildingIcon} size={16} />
+              <Text>Gyms</Text>
             </DropdownMenuItem>
             <DropdownMenuItem onPress={() => router.push('/support-chat')}>
               <Icon as={LifeBuoyIcon} size={16} />

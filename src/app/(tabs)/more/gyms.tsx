@@ -3,7 +3,7 @@ import { BuildingIcon, PlusIcon, RefreshCwIcon, StarIcon, Trash2Icon } from 'luc
 import * as React from 'react';
 import { View } from 'react-native';
 
-import { alpha, COLORS } from '@/components/kit';
+import { alpha, COLORS, IconBubble, NEUTRAL } from '@/components/kit';
 import { Badge, EmptyView, ErrorView, LoadingView, Screen, ScreenHeader } from '@/components/screen';
 import { Section } from '@/components/section';
 import { Button } from '@/components/ui/button';
@@ -253,23 +253,34 @@ export default function GymsScreen() {
           <EmptyView icon={BuildingIcon} color={COLORS.sky} title="No gyms yet" subtitle="Add the gym you work at." />
         ) : null}
         {gyms?.map((g) => (
-          <Section
-            key={g.id}
-            title={g.name}
-            subtitle={[g.tin ? `TIN ${g.tin}` : 'No TIN yet', g.remote_name && g.remote_name !== g.name ? g.remote_name : ''].filter(Boolean).join(' · ')}
-            icon={BuildingIcon}
-            color={g.is_main ? COLORS.green : COLORS.sky}
-            action={<Badge tone={gymStatusTone(g)} label={gymStatusLabel(g)} />}>
-            {g.is_main ? (
-              <View
-                className="flex-row items-center gap-1.5 self-start rounded-full px-2.5 py-1"
-                style={{ backgroundColor: alpha(COLORS.amber, 0.14), borderWidth: 1, borderColor: alpha(COLORS.amber, 0.32) }}>
-                <StarIcon size={12} color={COLORS.amber} />
-                <Text className="text-xs font-bold" style={{ color: COLORS.amber }}>
-                  Main gym
+          <Section key={g.id}>
+            {/* The name sits on its own full-width row so a long status badge can never squeeze it out. */}
+            <View className="flex-row items-center gap-3">
+              <IconBubble icon={BuildingIcon} color={g.is_main ? COLORS.green : COLORS.sky} size={40} />
+              <View style={{ flex: 1, minWidth: 0 }}>
+                <Text className="text-base font-bold" style={{ color: NEUTRAL.n5 }} numberOfLines={2}>
+                  {g.name?.trim() || 'Unnamed gym'}
+                </Text>
+                <Text variant="muted" className="text-xs" numberOfLines={2}>
+                  {[g.tin ? `TIN ${g.tin}` : 'No TIN yet', g.remote_name && g.remote_name !== g.name ? g.remote_name : '']
+                    .filter(Boolean)
+                    .join(' · ')}
                 </Text>
               </View>
-            ) : null}
+            </View>
+            <View className="flex-row flex-wrap items-center gap-2">
+              {g.is_main ? (
+                <View
+                  className="flex-row items-center gap-1.5 rounded-full px-2.5 py-1"
+                  style={{ backgroundColor: alpha(COLORS.amber, 0.14), borderWidth: 1, borderColor: alpha(COLORS.amber, 0.32) }}>
+                  <StarIcon size={12} color={COLORS.amber} />
+                  <Text className="text-xs font-bold" style={{ color: COLORS.amber }}>
+                    Main gym
+                  </Text>
+                </View>
+              ) : null}
+              <Badge tone={gymStatusTone(g)} label={gymStatusLabel(g)} />
+            </View>
             <Text variant="muted" className="text-xs">
               {statusHint(g)}
             </Text>
