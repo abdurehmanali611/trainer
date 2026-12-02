@@ -8,6 +8,10 @@ import { alpha, COLORS, IconBubble } from '@/components/kit';
 import { Text } from '@/components/ui/text';
 import { cn } from '@/lib/utils';
 
+/** Keep content readable on wide web windows; phones are narrower so this is a no-op there. */
+const MAX_CONTENT_WIDTH = 760;
+const CENTERED = { width: '100%', maxWidth: MAX_CONTENT_WIDTH, alignSelf: 'center' } as const;
+
 interface ScreenProps {
   children: React.ReactNode;
   scroll?: boolean;
@@ -43,7 +47,7 @@ export function Screen({
       <ScrollView
         className={cn('flex-1 bg-background', className)}
         contentContainerClassName={cn(padding, 'pb-12')}
-        contentContainerStyle={{ paddingTop: insets.top + 8 + topGap }}
+        contentContainerStyle={{ paddingTop: insets.top + 8 + topGap, ...CENTERED }}
         keyboardShouldPersistTaps="handled"
         refreshControl={onRefresh ? <RefreshControl refreshing={!!refreshing} onRefresh={onRefresh} /> : undefined}>
         {header}
@@ -55,7 +59,7 @@ export function Screen({
   return (
     <View
       className={cn('flex-1 bg-background', padding, className)}
-      style={{ paddingTop: insets.top + 8 + topGap }}>
+      style={[{ paddingTop: insets.top + 8 + topGap }, CENTERED]}>
       {header}
       {children}
     </View>
@@ -139,7 +143,7 @@ export function ErrorView({ error, onRetry }: { error: string; onRetry?: () => v
   );
 }
 
-/** Small colored pill used for statuses (mode, invoice, session, etc.). */
+/** Small colored pill used for statuses (paid, due, pending, blocked, approved, rejected…). */
 export function Badge({
   label,
   tone = 'default',
@@ -159,14 +163,31 @@ export function Badge({
   const color = colors[tone] ?? COLORS.muted;
   return (
     <View
-      className={cn('self-start rounded-full px-2.5 py-1', className)}
+      className={cn('flex-row items-center gap-1.5 self-start rounded-full px-2.5 py-1', className)}
       style={{ backgroundColor: alpha(color, 0.16), borderWidth: 1, borderColor: alpha(color, 0.32) }}>
+      <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: color }} />
       <Text className="text-xs font-bold capitalize" style={{ color }}>
         {label}
       </Text>
     </View>
   );
 }
+
+/** One tone per money / access status word, so chips read the same on every screen. */
+export const toneForStatus: Record<string, 'success' | 'warning' | 'danger' | 'info' | 'default'> = {
+  paid: 'success',
+  approved: 'success',
+  active: 'success',
+  synced: 'success',
+  due: 'info',
+  pending: 'warning',
+  submitted: 'warning',
+  overdue: 'danger',
+  blocked: 'danger',
+  rejected: 'danger',
+  declined: 'danger',
+  forgiven: 'default',
+};
 
 export const toneForMode: Record<string, 'success' | 'info' | 'default'> = {
   paid: 'success',

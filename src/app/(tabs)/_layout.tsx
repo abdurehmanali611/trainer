@@ -41,12 +41,12 @@ const HIDDEN_ROUTES = new Set(['chat', 'client', 'support-chat', 'more', 'plan']
  * spread evenly across the whole screen width — never hugging the left edge.
  */
 function TrainerTabBar({ state, descriptors, emitter, navigateToTab, insets }: BottomTabBarProps) {
-  const untinted = '#64748B';
+  const untinted = '#8A9AB0';
 
   return (
     <View
       accessibilityRole="tablist"
-      className="flex-row items-stretch justify-around border-t pt-2"
+      className="flex-row items-stretch justify-around border-t pt-2.5"
       style={{
         backgroundColor: '#0B1220',
         borderTopColor: alpha(COLORS.green, 0.16),
@@ -54,6 +54,7 @@ function TrainerTabBar({ state, descriptors, emitter, navigateToTab, insets }: B
         maxWidth: '100%',
         alignSelf: 'stretch',
         paddingBottom: Math.max(insets.bottom, 8),
+        boxShadow: '0 -6px 18px rgba(0, 0, 0, 0.35)',
       }}>
       {state.routes.map((route, index) => {
         if (HIDDEN_ROUTES.has(route.name) || MENU_MOVED_TABS.has(route.name)) return null;
@@ -89,6 +90,17 @@ function TrainerTabBar({ state, descriptors, emitter, navigateToTab, insets }: B
             className="flex-1 items-center justify-center gap-1"
             style={{ flex: 1, flexGrow: 1, flexBasis: 0, minWidth: 0 }}
             testID={`tab-${route.name}`}>
+            <View
+              style={{
+                position: 'absolute',
+                top: -9,
+                width: focused ? 28 : 0,
+                height: 3,
+                borderBottomLeftRadius: 3,
+                borderBottomRightRadius: 3,
+                backgroundColor: item.color,
+              }}
+            />
             <View
               className="items-center justify-center rounded-2xl px-4 py-1.5"
               style={

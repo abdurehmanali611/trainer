@@ -79,6 +79,24 @@
   --chart-3: hsl(42 96% 60%);
   --chart-4: hsl(199 92% 60%);
   --chart-5: hsl(262 85% 72%);
+
+  /* Neutral ramp, darkest -> lightest (n4 = muted text, AA on n1-n3) */
+  --neutral-1: #070b14;
+  --neutral-2: #0f1624;
+  --neutral-3: #1a2436;
+  --neutral-4: #8a9ab0;
+  --neutral-5: #eaf2f0;
+  /* Feature hues (billing green, clients cyan, plans violet, schedule amber, gyms sky) */
+  --hue-billing: #3add6c;
+  --hue-clients: #22d3ee;
+  --hue-plans: #a78bfa;
+  --hue-schedule: #fbbf24;
+  --hue-gyms: #38bdf8;
+  /* Soft tinted chip backgrounds (colour at ~16% over the card surface) */
+  --tint-success: rgba(58, 221, 108, 0.16);
+  --tint-warning: rgba(251, 191, 36, 0.16);
+  --tint-danger: rgba(251, 113, 133, 0.16);
+  --tint-info: rgba(56, 189, 248, 0.16);
 }
 
 :root {

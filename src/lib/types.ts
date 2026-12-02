@@ -96,6 +96,8 @@ export interface Client {
   payment_timeline?: PaymentTimeline;
   is_blocked?: boolean;
   otp?: string | null;
+  /** Machine ID + sync status at the gym platform (null when no gym is in the gym system). */
+  gym_link?: import('@/lib/gyms').ClientGymLink | null;
   /** Set on the client's first login — the UI then hides the OTP (features 4–5). */
   first_login_at?: string | null;
   medical_history?: string;

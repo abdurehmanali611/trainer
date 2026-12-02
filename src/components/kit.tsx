@@ -24,6 +24,29 @@ export const COLORS = {
   muted: '#94A3B8',
 } as const;
 
+/** Feature hues, so each area of the app keeps one colour everywhere. */
+export const DOMAIN = {
+  clients: COLORS.cyan,
+  plans: COLORS.violet,
+  schedule: COLORS.amber,
+  billing: COLORS.green,
+  gyms: COLORS.sky,
+  chat: COLORS.cyan,
+  profile: COLORS.violet,
+} as const;
+
+/** Neutral ramp (dark surfaces → text) mirrored in global.css. */
+export const NEUTRAL = {
+  n1: '#070B14',
+  n2: '#0F1624',
+  n3: '#1A2436',
+  n4: '#8A9AB0',
+  n5: '#EAF2F0',
+} as const;
+
+/** Soft shadow that works on native (RN 0.76+) and web. */
+export const SOFT_SHADOW = { boxShadow: '0 8px 20px rgba(0, 0, 0, 0.28)' } as const;
+
 /** `#RRGGBB` + alpha (0–1) -> `rgba(...)`. */
 export function alpha(hex: string, a: number): string {
   const h = hex.replace('#', '');
@@ -51,13 +74,16 @@ export function Panel({
   const classes = cn('overflow-hidden rounded-3xl border border-border bg-card p-4', className);
   if (onPress) {
     return (
-      <Pressable onPress={onPress} className={cn(classes, 'active:opacity-80')} style={[tinted, style]}>
+      <Pressable
+        onPress={onPress}
+        className={cn(classes, 'active:opacity-90')}
+        style={({ pressed }) => [SOFT_SHADOW, tinted, style, pressed ? { transform: [{ scale: 0.985 }] } : null]}>
         {children}
       </Pressable>
     );
   }
   return (
-    <View className={classes} style={[tinted, style]}>
+    <View className={classes} style={[SOFT_SHADOW, tinted, style]}>
       {children}
     </View>
   );

@@ -7,6 +7,7 @@ import { COLORS } from '@/components/kit';
 import { Badge, ErrorView, LoadingView, Screen } from '@/components/screen';
 import { Section } from '@/components/section';
 import { ClientBillingSection } from '@/components/billing/client-billing';
+import { GymPaymentsSection } from '@/components/billing/gym-payments';
 import { PaymentInstructionsSection } from '@/components/billing/payment-instructions';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -110,6 +111,8 @@ export default function BillingScreen() {
     <Screen refreshing={refreshing} onRefresh={onRefresh}>
       <View className="mt-5 gap-4">
         <PaymentInstructionsSection />
+
+        <GymPaymentsSection />
 
         <Section
           title="Subscription status"

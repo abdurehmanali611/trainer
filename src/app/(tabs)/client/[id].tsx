@@ -16,6 +16,7 @@ import {
 import * as React from 'react';
 import { ActivityIndicator, Alert, Pressable, View } from 'react-native';
 
+import { ClientGymSection } from '@/components/client-gym';
 import { ClientPaymentSection } from '@/components/client-payment';
 import { Gradient, powerGradient } from '@/components/gradient';
 import { alpha, Chip, COLORS, Panel } from '@/components/kit';
@@ -757,6 +758,12 @@ export default function ClientDetailScreen() {
             </View>
           )}
         </Section>
+
+        <ClientGymSection
+          clientId={client.id}
+          link={client.gym_link}
+          onChanged={(gym_link) => setClient((c) => (c ? { ...c, gym_link } : c))}
+        />
 
         <Section title="Danger zone" icon={ShieldAlertIcon} color={COLORS.rose} tinted>
           {/* Feature 18: soft deactivate/reactivate toggle — never a delete.

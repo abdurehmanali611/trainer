@@ -27,7 +27,7 @@ function Input({
         className
       )}
       textAlignVertical={props.multiline ? 'top' : 'center'}
-      placeholderTextColor={placeholderTextColor ?? '#64748B'}
+      placeholderTextColor={placeholderTextColor ?? '#8A9AB0'}
       selectionColor="#3ADD6C"
       cursorColor="#3ADD6C"
       {...props}

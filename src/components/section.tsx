@@ -2,7 +2,7 @@ import type { LucideIcon } from 'lucide-react-native';
 import * as React from 'react';
 import { Pressable, View, type PressableProps, type ViewProps } from 'react-native';
 
-import { alpha, COLORS, IconBubble } from '@/components/kit';
+import { alpha, COLORS, IconBubble, SOFT_SHADOW } from '@/components/kit';
 import { Text } from '@/components/ui/text';
 import { cn } from '@/lib/utils';
 
@@ -35,6 +35,7 @@ export function Section({
     <View
       className={cn('gap-4 rounded-3xl border border-border bg-card p-4', className)}
       style={[
+        SOFT_SHADOW,
         tinted ? { backgroundColor: alpha(color, 0.08), borderColor: alpha(color, 0.3) } : null,
         style,
       ]}

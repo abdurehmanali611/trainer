@@ -2,6 +2,7 @@ import { useRouter, type Href } from 'expo-router';
 import { Image } from 'expo-image';
 import {
   ChevronRightIcon,
+  BuildingIcon,
   CircleUserIcon,
   LifeBuoyIcon,
   LogOutIcon,
@@ -38,6 +39,14 @@ const ROWS: MenuRow[] = [
     icon: WalletIcon,
     color: COLORS.green,
     href: '/more/payment-instructions',
+  },
+  {
+    key: 'gyms',
+    label: 'Gyms',
+    subtitle: 'Where you train, gym rent and client access',
+    icon: BuildingIcon,
+    color: COLORS.sky,
+    href: '/more/gyms',
   },
   {
     key: 'diary-review',

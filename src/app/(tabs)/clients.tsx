@@ -237,6 +237,17 @@ function CreateClientDialog({
           emergency_contact: joinEmergencyContact(emergencyName, emergencyPhone),
         },
       });
+      if (created.gym_link) {
+        const g = created.gym_link;
+        Alert.alert(
+          'Gym access',
+          g.sync_status === 'synced'
+            ? `${created.name} got machine ID ${g.machine_id} at ${g.gym_name}.`
+            : g.sync_status === 'not_linked'
+              ? 'Gym not linked yet. The machine ID arrives once the gym registers you.'
+              : `Gym sync: ${g.message || g.sync_status}`
+        );
+      }
       if (created.otp) {
         onOtp({ otp: created.otp, name: created.name });
       } else {
