@@ -15,14 +15,14 @@ Numbering is this canvas's own; the original request order is preserved in the c
 
 | Repo | Role | Backend |
 |------|------|---------|
-| `trainer` | Trainer app (Expo) | `BackEnd/` — apps: `accounts`, `core`, `fitness`, `internal`, `platform_billing` |
-| `trainer-client` | Client app (Expo) | `BackEnd/` — standalone apps against shared Trainer DB (gateway proxy removed) |
-| `trainer-admin` | Apex console (Next.js) | `BackEnd/` — **`admin_api` only** (unmanaged models on shared DB; volosync apps removed) |
+| `trainer` | Trainer app (Expo) | `BackEnd/` — unified API for trainer, client, and Apex |
+| `trainer-client` | Client app (Expo) | Calls `trainer/BackEnd` (`/api/auth/client-*`, `/api/client/`) |
+| `trainer-admin` | Apex console (Next.js) | Calls `trainer/BackEnd` (`/api/admin/`) |
 
 Integration facts this canvas builds on:
 
-- **Shared database.** `trainer/BackEnd/.env` and `trainer-client/BackEnd/.env` point at the **same** MySQL (`DB_NAME=Trainer`, same Aiven host). Shared `JWT_SECRET` + `SERVICE_TOKEN` too.
-- **Standalone client API.** `trainer-client/BackEnd` serves client endpoints directly (no `TRAINER_API_BASE_URL` proxy).
+- **One backend.** Trainer, client, and Apex share `trainer/BackEnd` and `trainer/BackEnd/.env` (MySQL `DB_NAME=Trainer`, shared `JWT_SECRET`).
+- **Client API.** Client endpoints are served by `apps.client_api` on the same host.
 - **OTP.** Feature 2 shipped alphanumerical/special OTPs with a DB-level unique constraint on `Client.otp`.
 - **Billing models.** `PaymentInstruction`, `SubscriptionPeriod`, `Invoice`, `Payment`; `platform_billing` models **quarterly** fees (`TrainerBilling.quarterly_fee_etb`, `PlatformPayment` kind `quarterly`).
 - **trainer-admin quarterly UI.** `app/(shell)/payments/quarterly/page.tsx` → `ApexPaymentsQueue kind="quarterly"`; yearly/console duplicate routes removed.

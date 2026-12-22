@@ -7,6 +7,15 @@ import { alpha, COLORS, IconBubble, NEUTRAL } from '@/components/kit';
 import { Badge, EmptyView, ErrorView, LoadingView, Screen, ScreenHeader } from '@/components/screen';
 import { Section } from '@/components/section';
 import { Button } from '@/components/ui/button';
+import {
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Text } from '@/components/ui/text';
 import { ApiError } from '@/lib/api';
@@ -91,56 +100,62 @@ function GymFormPanel({
   }
 
   return (
-    <Section title={gym ? 'Edit gym' : 'Add a gym'} icon={BuildingIcon} color={COLORS.sky}>
-      <Field label="Gym name" value={form.name} onChangeText={(name) => set({ name })} placeholder="Iron Gym" />
-      <Field
-        label="TIN (10 digits)"
-        value={form.tin}
-        onChangeText={(tin) => set({ tin: tin.replace(/\D/g, '').slice(0, 10) })}
-        keyboardType="number-pad"
-        placeholder="1234567890"
-        hint="If the gym uses our gym system, a matching TIN links you to it after the receptionist registers you."
-      />
-      <Field
-        label="Bank name"
-        value={form.bank_name}
-        onChangeText={(bank_name) => set({ bank_name })}
-      />
-      <Field
-        label="Account name"
-        value={form.bank_account_name}
-        onChangeText={(bank_account_name) => set({ bank_account_name })}
-      />
-      <Field
-        label="Account number"
-        value={form.bank_account_number}
-        onChangeText={(bank_account_number) => set({ bank_account_number })}
-      />
-      <Field
-        label="Telebirr number"
-        value={form.telebirr_number}
-        onChangeText={(telebirr_number) => set({ telebirr_number })}
-      />
-      <Button
-        variant={form.is_main ? 'default' : 'outline'}
-        size="sm"
-        onPress={() => set({ is_main: !form.is_main })}
-        disabled={gym?.is_main}>
-        <Text className="text-sm">{form.is_main ? 'Main gym' : 'Make this my main gym'}</Text>
-      </Button>
-      <Text variant="muted" className="text-xs">
-        Name and bank details of the main gym are also used as your profile and payment details.
-      </Text>
-      {error ? <Text className="text-xs text-destructive">{error}</Text> : null}
-      <View className="flex-row gap-2">
-        <Button className="flex-1" disabled={saving} onPress={() => void save()}>
-          <Text>{saving ? 'Saving…' : 'Save gym'}</Text>
-        </Button>
-        <Button className="flex-1" variant="outline" onPress={onCancel}>
-          <Text>Cancel</Text>
-        </Button>
-      </View>
-    </Section>
+    <Dialog open onOpenChange={(o) => (o ? undefined : onCancel())}>
+      <DialogContent className="max-w-none sm:max-w-lg">
+        <DialogHeader>
+          <DialogTitle>{gym ? 'Edit gym' : 'Add a gym'}</DialogTitle>
+          <DialogDescription>
+            {gym ? 'Change the gym name, TIN or payment details.' : 'Add the gym you train clients at.'}
+          </DialogDescription>
+        </DialogHeader>
+        <DialogBody contentContainerClassName="gap-3">
+          <Field label="Gym name" value={form.name} onChangeText={(name) => set({ name })} placeholder="Iron Gym" />
+          <Field
+            label="TIN (10 digits)"
+            value={form.tin}
+            onChangeText={(tin) => set({ tin: tin.replace(/\D/g, '').slice(0, 10) })}
+            keyboardType="number-pad"
+            placeholder="1234567890"
+            hint="If the gym uses our gym system, a matching TIN links you to it after the receptionist registers you."
+          />
+          <Field label="Bank name" value={form.bank_name} onChangeText={(bank_name) => set({ bank_name })} />
+          <Field
+            label="Account name"
+            value={form.bank_account_name}
+            onChangeText={(bank_account_name) => set({ bank_account_name })}
+          />
+          <Field
+            label="Account number"
+            value={form.bank_account_number}
+            onChangeText={(bank_account_number) => set({ bank_account_number })}
+          />
+          <Field
+            label="Telebirr number"
+            value={form.telebirr_number}
+            onChangeText={(telebirr_number) => set({ telebirr_number })}
+          />
+          <Button
+            variant={form.is_main ? 'default' : 'outline'}
+            size="sm"
+            onPress={() => set({ is_main: !form.is_main })}
+            disabled={gym?.is_main}>
+            <Text className="text-sm">{form.is_main ? 'Main gym' : 'Make this my main gym'}</Text>
+          </Button>
+          <Text variant="muted" className="text-xs">
+            Name and bank details of the main gym are also used as your profile and payment details.
+          </Text>
+          {error ? <Text className="text-xs text-destructive">{error}</Text> : null}
+        </DialogBody>
+        <DialogFooter>
+          <Button variant="outline" onPress={onCancel}>
+            <Text>Cancel</Text>
+          </Button>
+          <Button disabled={saving} onPress={() => void save()}>
+            <Text>{saving ? 'Saving…' : gym ? 'Save changes' : 'Save gym'}</Text>
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 }
 
@@ -199,6 +214,8 @@ export default function GymsScreen() {
     if (!ok) return;
     try {
       await deleteGym(g.id);
+      // Drop it from the list right away so a slow link re-check can't leave it showing.
+      setGyms((list) => (list ? list.filter((x) => x.id !== g.id) : list));
       await load();
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Could not delete the gym.');
